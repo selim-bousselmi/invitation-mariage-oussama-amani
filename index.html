@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Invitation Mariage</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+min-height:100vh;
+background:url("https://images.unsplash.com/photo-1523438885200-e635ba2c371e") center/cover no-repeat;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:'Playfair Display',serif;
+padding:40px;
+}
+
+/* ENVELOPPE */
+
+.wrapper{
+cursor:pointer;
+position:relative;
+}
+
+/* papier embossé */
+
+.envelope{
+width:340px;
+height:220px;
+border-radius:10px;
+
+background:
+linear-gradient(145deg,#faf7f0,#efe8d9);
+
+box-shadow:
+0 20px 40px rgba(0,0,0,0.35),
+inset 0 2px 3px rgba(255,255,255,0.8),
+inset 0 -2px 4px rgba(0,0,0,0.08);
+
+border:2px solid #d4af37;
+
+position:relative;
+overflow:hidden;
+}
+
+/* rabat */
+
+.flap{
+
+position:absolute;
+top:0;
+width:100%;
+height:110px;
+
+background:
+linear-gradient(145deg,#f3eee4,#e8e0cf);
+
+clip-path:polygon(0 0,100% 0,50% 100%);
+
+border-bottom:2px solid #d4af37;
+
+transform-origin:top;
+
+transition:1s;
+
+}
+
+.open .flap{
+transform:rotateX(180deg);
+}
+
+/* ruban chiffon */
+
+.ribbon{
+
+position:absolute;
+
+top:95px;
+left:50%;
+
+transform:translateX(-50%);
+
+width:170px;
+height:24px;
+
+background:linear-gradient(90deg,#efe4d2,#e4d3bd);
+
+border-radius:20px;
+
+box-shadow:
+0 6px 10px rgba(0,0,0,0.2),
+inset 0 2px 4px rgba(255,255,255,0.6);
+
+}
+
+/* sceau cire */
+
+.seal{
+
+position:absolute;
+
+top:82px;
+left:50%;
+
+transform:translateX(-50%);
+
+width:48px;
+height:48px;
+
+background:radial-gradient(circle,#d4af37,#b8962e);
+
+border-radius:50%;
+
+box-shadow:
+0 4px 10px rgba(0,0,0,0.3),
+inset 0 2px 3px rgba(255,255,255,0.6);
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+font-size:22px;
+
+}
+
+/* coeur miroir */
+
+.mirror{
+
+position:absolute;
+
+bottom:20px;
+right:20px;
+
+font-size:26px;
+
+color:#d4af37;
+
+filter:drop-shadow(0 3px 5px rgba(0,0,0,0.3));
+
+}
+
+/* parchemin */
+
+.scroll{
+
+position:absolute;
+top:100px;
+left:50%;
+
+transform:translateX(-50%) scaleY(0);
+
+width:90vw;
+max-width:600px;
+
+transition:1.2s;
+
+}
+
+.show-scroll{
+transform:translateX(-50%) scaleY(1);
+}
+
+/* papier invitation */
+
+.paper{
+
+background:rgba(255,255,255,0.95);
+
+padding:40px;
+
+border-radius:12px;
+
+box-shadow:0 10px 40px rgba(0,0,0,0.3);
+
+text-align:center;
+
+}
+
+/* alliances */
+
+.rings{
+
+font-size:50px;
+
+color:#d4af37;
+
+margin-bottom:20px;
+
+animation:spin 6s linear infinite;
+
+}
+
+@keyframes spin{
+from{transform:rotate(0)}
+to{transform:rotate(360deg)}
+}
+
+/* noms */
+
+.names{
+
+font-family:'Dancing Script',cursive;
+
+font-size:70px;
+
+color:#2f5d50;
+
+opacity:0;
+
+transform:scale(0.8);
+
+animation:magic 2s forwards;
+
+}
+
+.names:nth-of-type(2){
+animation-delay:1s;
+}
+
+@keyframes magic{
+
+0%{
+opacity:0;
+transform:scale(0.5);
+filter:blur(8px);
+}
+
+100%{
+opacity:1;
+transform:scale(1);
+filter:blur(0);
+}
+
+}
+
+.and{
+
+font-size:36px;
+
+margin:10px;
+
+}
+
+/* texte */
+
+.text{
+font-size:24px;
+margin-bottom:20px;
+}
+
+.date{font-size:26px;}
+
+.hour{font-size:24px;}
+
+.place{
+font-size:24px;
+margin-bottom:20px;
+}
+
+/* countdown */
+
+.countdown{
+
+font-size:26px;
+
+margin:20px;
+
+color:#b58b1a;
+
+}
+
+/* bouton */
+
+button{
+
+background:#2f5d50;
+
+color:white;
+
+border:none;
+
+padding:14px 28px;
+
+font-size:20px;
+
+border-radius:30px;
+
+cursor:pointer;
+
+}
+
+button:hover{
+background:#3f7a6b;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="wrapper" id="envelope">
+
+<div class="envelope">
+
+<div class="flap"></div>
+
+<div class="ribbon"></div>
+
+<div class="seal">💌</div>
+
+<div class="mirror">🤍</div>
+
+</div>
+
+<div class="scroll" id="scroll">
+
+<div class="paper">
+
+<div class="rings">💍💍</div>
+
+<div class="names">Oussama</div>
+<div class="and">&</div>
+<div class="names">Amani</div>
+
+<div class="text">
+vous invitent à célébrer leur mariage
+</div>
+
+<div class="date">
+🗓️ 06 Juin 2026
+</div>
+
+<div class="hour">
+🕖 19h – 20h
+</div>
+
+<div class="place">
+📍 Municipalité El Kasba
+</div>
+
+<div class="text">
+Votre présence rendrait ce moment encore plus beau✨.
+</div>
+
+<div class="countdown" id="countdown"></div>
+
+<a href="https://maps.app.goo.gl/1HrBWV5HuPMsb34p9?g_st=ic" target="_blank">
+
+<button>📍 Voir l’itinéraire</button>
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const envelope=document.getElementById("envelope")
+const scroll=document.getElementById("scroll")
+
+envelope.onclick=function(){
+
+this.classList.toggle("open")
+
+setTimeout(()=>{
+
+scroll.classList.add("show-scroll")
+
+},900)
+
+}
+
+/* compte à rebours */
+
+const countdown=document.getElementById("countdown")
+
+const weddingDate=new Date("June 6, 2026 19:00:00").getTime()
+
+setInterval(()=>{
+
+const now=new Date().getTime()
+
+const distance=weddingDate-now
+
+if(distance<0){
+
+countdown.innerHTML="💍 Le mariage a commencé !"
+
+return
+
+}
+
+const days=Math.floor(distance/(1000*60*60*24))
+const hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60))
+const minutes=Math.floor((distance%(1000*60*60))/(1000*60))
+
+countdown.innerHTML=`⏳ ${days} jours ${hours} h ${minutes} min`
+
+},1000)
+
+</script>
+
+</body>
+</html>
